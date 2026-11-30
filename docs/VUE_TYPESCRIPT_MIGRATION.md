@@ -24,15 +24,18 @@
 - Ported the existing generated product SVG artwork to a TypeScript composable.
 - Added reusable `ProductCard`, `ProductGrid`, `CategoryTile`, `SiteHeader`, `SiteFooter`, `AppModal`, and `AppToast` components.
 - Added Pinia cart and wishlist stores with adapters for the legacy localStorage keys.
-- Added Vue routes/pages for home, catalog, deals, cart, and product detail.
+- Added Vue routes/pages for home, catalog, deals, cart, checkout, product detail, account, orders, wishlist and login.
+- Extracted typed account/address/order models and Pinia stores; preserved legacy storage keys for profile, addresses, payment, orders, cart and wishlist.
+- Ported order history filtering/re-order, profile/address management, demo login/register and checkout/order creation into Vue pages.
+- Added a shared storefront layout with desktop header/footer, mobile bottom navigation and a global toast host.
 
 ## Remaining migration work
 
-1. Rebuild the original desktop/mobile header, announcement strip, drawer, footer and bottom navigation with exact markup and interactions.
-2. Port all homepage sections and original hero/basket/promo artwork; current homepage composition is an interim Vue implementation, not final visual parity.
-3. Convert the remaining existing views: checkout, account dashboard/subtabs, orders, login/auth, wishlist, product quick-view and collection/account modals.
-4. Move remaining data and behavior out of DOM mutation and inline event handlers into typed Pinia stores, composables and component emits.
-5. Preserve all existing checkout, coupon, address, payment, order, profile and authentication flows.
+1. Rebuild the original desktop/mobile header, announcement strip, drawer and footer to match the Step 1–4 baseline; the current shared shell is a functional first pass, not yet pixel-parity.
+2. Port all remaining homepage sections and original hero/basket/promo artwork; the current homepage composition is interim and does not yet reproduce the full source page.
+3. Bring account, orders, checkout and login page markup/edge cases to full parity with the original dynamic views; the new pages are first functional Vue conversions.
+4. Convert product quick-view, collection, cart and account edit/member modals into the shared modal component.
+5. Complete the remaining domain logic (coupon rules, checkout totals, order statuses, auth demo behavior and account subtabs) and remove any temporary simplifications.
 6. Build and resolve every type/runtime error. Full visual, responsive, functional and regression QA begins only after page migration and parity work is complete.
 
 ## Non-goals before migration completion
