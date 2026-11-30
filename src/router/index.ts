@@ -3,18 +3,12 @@ import { createRouter, createWebHistory } from 'vue-router'
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    {
-      path: '/',
-      name: 'home',
-      component: () => import('../pages/HomePage.vue'),
-    },
-    {
-      path: '/product/:slug?',
-      name: 'product-detail',
-      component: () => import('../pages/ProductDetailPage.vue'),
-    },
+    { path: '/', name: 'home', component: () => import('../pages/HomePage.vue') },
+    { path: '/product/:slug?', name: 'product-detail', component: () => import('../pages/ProductDetailPage.vue') },
+    { path: '/catalog', name: 'catalog', component: () => import('../pages/CatalogPage.vue') },
+    { path: '/deals', name: 'deals', component: () => import('../pages/DealsPage.vue') },
+    { path: '/cart', name: 'cart', component: () => import('../pages/CartPage.vue') },
   ],
   scrollBehavior: () => ({ top: 0 }),
 })
-
 export default router
