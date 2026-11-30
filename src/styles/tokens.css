@@ -1,0 +1,26 @@
+:root {
+  font-family: Inter, 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #292724;
+  background: #f8f7f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --color-primary: #e84b3c;
+  --color-primary-dark: #c9382d;
+  --color-ink: #292724;
+  --color-muted: #77736d;
+  --color-surface: #ffffff;
+  --color-canvas: #f8f7f3;
+  --color-border: #e9e5de;
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --shadow-card: 0 8px 28px rgb(42 34 24 / 7%);
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { min-width: 320px; margin: 0; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+#app { min-height: 100vh; }
