@@ -3,7 +3,9 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import SiteHeader from '../components/layout/SiteHeader.vue'
 import SiteFooter from '../components/layout/SiteFooter.vue'
-import ProductCard from '../components/product/ProductCard.vue'
+import ProductGrid from '../components/product/ProductGrid.vue'
+import CategoryTile from '../components/category/CategoryTile.vue'
+import { categories } from '../data/products'
 import { useProductStore } from '../stores/product'
 import { useCartStore } from '../stores/cart'
 import { useWishlistStore } from '../stores/wishlist'
@@ -19,6 +21,8 @@ function add(product: Product) { cart.add(product.id); notify('Đã thêm ' + pr
 function open(product: Product) { router.push({ name: 'product-detail', params: { slug: product.id } }) }
 function favorite(product: Product) { wishlist.toggle(product.id); notify(wishlist.has(product.id) ? 'Đã thêm vào yêu thích' : 'Đã bỏ khỏi yêu thích') }
 function navigate(view: 'home' | 'catalog' | 'deals' | 'cart') { router.push({ name: view }) }
+const categoryIcons: Record<string, string> = { drinks: '🥤', snacks: '🍿', noodles: '🍜', candy: '🍪', dry: '🥜', combo: '🛍️', sale: '🏷️' }
+function openCategory(id: string) { productStore.setCategory(id); router.push({ name: 'catalog' }) }
 </script>
 <template>
 <div class="home-page">
@@ -30,11 +34,12 @@ function navigate(view: 'home' | 'catalog' | 'deals' | 'cart') { router.push({ n
         <div class="hero-actions"><button class="btn-pill-primary" @click="navigate('catalog')">Khám phá sản phẩm</button><button class="btn-pill-outline" @click="navigate('deals')">Xem ưu đãi</button></div>
       </div><div class="hero-visual-col"><div class="hero-cutout-wrap"><div class="hero-cutout-placeholder">DOP Mart</div></div></div>
     </div></section>
+    <section class="section-block category-section"><div class="container"><div class="section-head"><div><p class="section-kicker">MUA SẮM THEO NHU CẦU</p><h2 class="section-heading">Danh mục sản phẩm</h2></div></div><div class="category-tiles"><CategoryTile v-for="category in categories" :key="category.id" :label="category.name" :icon="categoryIcons[category.id]" @select="openCategory(category.id)" /></div></div></section>
     <section class="section-block"><div class="container"><div class="section-head"><div><p class="section-kicker">DOP MART GỢI Ý</p><h2 class="section-heading">Sản phẩm mới</h2></div><button class="inline-link" @click="navigate('catalog')">Xem tất cả →</button></div>
-      <div class="product-grid"><ProductCard v-for="item in productStore.newProducts" :key="item.id" :product="item" :favorite="wishlist.has(item.id)" @open="open" @add="add" @favorite="favorite" /></div>
+      <ProductGrid :products="productStore.newProducts" :favorite-ids="wishlist.ids" @open="open" @add="add" @favorite="favorite" />
     </div></section>
     <section class="section-block"><div class="container"><div class="section-head"><div><p class="section-kicker">ĐƯỢC YÊU THÍCH</p><h2 class="section-heading">Sản phẩm nổi bật</h2></div></div>
-      <div class="product-grid"><ProductCard v-for="item in productStore.featuredProducts" :key="item.id" :product="item" :favorite="wishlist.has(item.id)" @open="open" @add="add" @favorite="favorite" /></div>
+      <ProductGrid :products="productStore.featuredProducts" :favorite-ids="wishlist.ids" @open="open" @add="add" @favorite="favorite" />
     </div></section>
   </main>
   <SiteFooter /><div v-if="toast" class="toast-msg" role="status">{{ toast }}</div>
@@ -49,6 +54,6 @@ function navigate(view: 'home' | 'catalog' | 'deals' | 'cart') { router.push({ n
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.hero-visual-col{display:grid;place-items:center;min-height:260px}
 .hero-cutout-wrap{width:min(360px,100%);aspect-ratio:1.15;display:grid;place-items:center;border-radius:42% 58% 60% 40%;background:radial-gradient(circle,#ffd5c2,#fff0e5 65%,transparent 66%)}
 .hero-cutout-placeholder{color:#e84b3c;font-size:40px;font-weight:950;transform:rotate(-8deg)}
-.section-kicker{margin:0 0 6px}.section-block{padding:42px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
-@media(max-width:760px){.hero-section{padding:36px 0}.hero-grid{grid-template-columns:1fr}.hero-visual-col{min-height:150px}.hero-cutout-wrap{width:210px}.hero-cutout-placeholder{font-size:28px}.section-block{padding:28px 0}}
+.category-tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.section-kicker{margin:0 0 6px}.section-block{padding:42px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+@media(max-width:900px){.category-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:560px){.category-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.hero-section{padding:36px 0}.hero-grid{grid-template-columns:1fr}.hero-visual-col{min-height:150px}.hero-cutout-wrap{width:210px}.hero-cutout-placeholder{font-size:28px}.section-block{padding:28px 0}}
 </style>
