@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import SiteHeader from '../components/layout/SiteHeader.vue'
-import SiteFooter from '../components/layout/SiteFooter.vue'
+import StorefrontLayout from '../components/layout/StorefrontLayout.vue'
 import ProductGrid from '../components/product/ProductGrid.vue'
 import CategoryTile from '../components/category/CategoryTile.vue'
 import { categories } from '../data/products'
@@ -25,9 +24,8 @@ const categoryIcons: Record<string, string> = { drinks: '🥤', snacks: '🍿', 
 function openCategory(id: string) { productStore.setCategory(id); router.push({ name: 'catalog' }) }
 </script>
 <template>
-<div class="home-page">
-  <div class="top-strip"><div class="top-strip-inner">Freeship cho đơn từ 199.000đ <span>|</span> 🎁 Ưu đãi mới mỗi tuần <span>|</span> ⚡ Mở cửa 8:30 – 17:30 • Giao nhanh 2 giờ tại Hà Nội</div></div>
-  <SiteHeader @navigate="navigate" />
+<StorefrontLayout announcement>
+  <div class="home-page">
   <main>
     <section class="hero-section"><div class="container hero-grid">
       <div class="hero-copy-slot"><p class="hero-eyebrow">CỬA HÀNG TIỆN LỢI ONLINE</p><h1 class="hero-title">Mua sắm tiện lợi,<br><span class="hero-title-accent">vui mỗi ngày</span></h1><p class="hero-sub">Đồ uống, snack và những món ngon quen thuộc — giao nhanh đến tận tay bạn.</p>
@@ -42,8 +40,9 @@ function openCategory(id: string) { productStore.setCategory(id); router.push({ 
       <ProductGrid :products="productStore.featuredProducts" :favorite-ids="wishlist.ids" @open="open" @add="add" @favorite="favorite" />
     </div></section>
   </main>
-  <SiteFooter /><div v-if="toast" class="toast-msg" role="status">{{ toast }}</div>
-</div>
+  <div v-if="toast" class="toast-msg" role="status">{{ toast }}</div>
+  </div>
+</StorefrontLayout>
 </template>
 <style scoped>
 .hero-section{padding:54px 0 62px;background:linear-gradient(110deg,#fff8f2 0%,#fff1e7 56%,#ffe6d8 100%)}
