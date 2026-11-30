@@ -1,35 +1,42 @@
 # DOP Mart — Vue 3 + TypeScript migration
 
-## Baseline
+## Baseline and safety
 
-- Source branch: `ui/step4-catelog-polish`
-- Migration branch: `refactor/vue-typescript`
-- The original HTML pages remain in the repository as the visual/behavioral baseline during migration.
-- Existing Step 1–4 UI work must be preserved; do not redesign components as part of this conversion.
+- Visual/behavioral baseline: branch `ui/step4-catelog-polish` (Step 1–4).
+- Working branch: `refactor/vue-typescript`.
+- Original `homepage/index.html` and `product-detail/index.html` are intentionally retained unchanged as references.
+- This migration is a technology conversion, not a visual redesign. Existing spacing, colors, card proportions, product artwork and responsive behavior remain the acceptance baseline.
+- The legacy cart and wishlist storage keys (`dop_v2_cart`, `dop_v2_wish`) are preserved and adapted by the new stores.
 
 ## Target architecture
 
-- Vue 3 Single File Components (`.vue`) with TypeScript.
-- Vite for development/build.
-- Vue Router for page-level routes.
-- Pinia for shared commerce state.
-- Shared layout, product, feedback, and overlay components under `src/components`.
-- Page composition under `src/pages`.
-- Domain types and data under `src/types` and `src/data`.
-- Composables under `src/composables`; API/storage adapters under `src/services`.
+- Vue 3 Single File Components with TypeScript.
+- Vite, Vue Router and Pinia.
+- Shared UI: `src/components/layout`, `src/components/product`, `src/components/category`, `src/components/overlays`, `src/components/feedback`.
+- Domain: `src/types`, `src/data`, `src/stores`, `src/composables`.
+- Pages: `src/pages`.
 
-## Migration sequence
+## Implemented in this migration pass
 
-1. Establish the Vue/TypeScript application shell and routing.
-2. Extract design tokens, global styles, and shared layout (announcement strip, header, navigation, footer).
-3. Extract reusable UI (product card, combo card, category tile, buttons, modal, drawer, toast).
-4. Move product/catalog/cart/wishlist/account/order data and behavior into typed stores and composables.
-5. Convert each existing view into page/feature components while preserving current appearance and behavior.
-6. Remove legacy inline handlers and DOM mutation only after their Vue equivalents are in place.
-7. Build and smoke-check the migrated routes. Full UI/responsive/functional/regression QA begins only after migration is complete.
+- Vite + Vue + TypeScript app entry, strict type-check/build scripts and a GitHub Actions build workflow.
+- Extracted the existing global CSS baseline into `src/styles/legacy-baseline.css`; shared design variables remain available.
+- Extracted the current product catalog into typed `Product` data and a Pinia product store.
+- Ported the existing generated product SVG artwork to a TypeScript composable.
+- Added reusable `ProductCard`, `ProductGrid`, `CategoryTile`, `SiteHeader`, `SiteFooter`, `AppModal`, and `AppToast` components.
+- Added Pinia cart and wishlist stores with adapters for the legacy localStorage keys.
+- Added Vue routes/pages for home, catalog, deals, cart, and product detail.
 
-## Non-goals during conversion
+## Remaining migration work
 
-- No visual redesign or new feature work.
-- No regression-test sign-off before all current views have been migrated.
-- No deletion of the original HTML baseline until parity has been verified.
+1. Rebuild the original desktop/mobile header, announcement strip, drawer, footer and bottom navigation with exact markup and interactions.
+2. Port all homepage sections and original hero/basket/promo artwork; current homepage composition is an interim Vue implementation, not final visual parity.
+3. Convert the remaining existing views: checkout, account dashboard/subtabs, orders, login/auth, wishlist, product quick-view and collection/account modals.
+4. Move remaining data and behavior out of DOM mutation and inline event handlers into typed Pinia stores, composables and component emits.
+5. Preserve all existing checkout, coupon, address, payment, order, profile and authentication flows.
+6. Build and resolve every type/runtime error. Full visual, responsive, functional and regression QA begins only after page migration and parity work is complete.
+
+## Non-goals before migration completion
+
+- No UI redesign or new features.
+- No deleting legacy HTML/CSS references before parity is established.
+- No claim of regression-test sign-off before the full Vue conversion is complete.
