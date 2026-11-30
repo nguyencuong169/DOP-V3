@@ -4748,6 +4748,48 @@
       .catalog-page-btn { min-width: 34px; height: 34px; }
     }
 
+    /* Responsive audit fixes — 2026-11-30 */
+    @media (min-width: 960px) and (max-width: 1119px) {
+      .site-header .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .site-header .nav-links {
+        display: none;
+      }
+
+      .site-header .header-left {
+        gap: 12px;
+      }
+
+      .site-header .header-inner {
+        gap: 14px;
+      }
+
+      .site-header .header-search {
+        min-width: 150px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .site-footer {
+        position: static;
+        inset: auto;
+        z-index: auto;
+        padding: 16px;
+        background-color: var(--bg-surface);
+        backdrop-filter: none;
+      }
+
+      body {
+        padding-bottom: 24px;
+      }
+
+      #storefront-view {
+        padding-bottom: 24px;
+      }
+    }
+
   </style>
 </head>
 <body>
