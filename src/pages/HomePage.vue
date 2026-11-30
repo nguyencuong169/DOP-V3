@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import StorefrontLayout from '../components/layout/StorefrontLayout.vue'
 import ProductGrid from '../components/product/ProductGrid.vue'
@@ -8,14 +7,14 @@ import { categories } from '../data/products'
 import { useProductStore } from '../stores/product'
 import { useCartStore } from '../stores/cart'
 import { useWishlistStore } from '../stores/wishlist'
+import { useFeedbackStore } from '../stores/feedback'
 import type { Product } from '../types/product'
 const router = useRouter()
 const productStore = useProductStore()
 const cart = useCartStore()
 const wishlist = useWishlistStore()
-const toast = ref('')
-let toastTimer: ReturnType<typeof setTimeout> | undefined
-function notify(message: string) { toast.value = message; if (toastTimer) clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.value = '', 2200) }
+const feedback = useFeedbackStore()
+function notify(message: string) { feedback.show(message) }
 function add(product: Product) { cart.add(product.id); notify('Đã thêm ' + product.name + ' vào giỏ hàng') }
 function open(product: Product) { router.push({ name: 'product-detail', params: { slug: product.id } }) }
 function favorite(product: Product) { wishlist.toggle(product.id); notify(wishlist.has(product.id) ? 'Đã thêm vào yêu thích' : 'Đã bỏ khỏi yêu thích') }
@@ -40,7 +39,6 @@ function openCategory(id: string) { productStore.setCategory(id); router.push({ 
       <ProductGrid :products="productStore.featuredProducts" :favorite-ids="wishlist.ids" @open="open" @add="add" @favorite="favorite" />
     </div></section>
   </main>
-  <div v-if="toast" class="toast-msg" role="status">{{ toast }}</div>
   </div>
 </StorefrontLayout>
 </template>
