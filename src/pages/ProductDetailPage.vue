@@ -6,18 +6,19 @@ import ProductCard from '../components/product/ProductCard.vue'
 import { useProductStore } from '../stores/product'
 import { useCartStore } from '../stores/cart'
 import { useWishlistStore } from '../stores/wishlist'
+import { useFeedbackStore } from '../stores/feedback'
 import { makeProductArtwork } from '../composables/useProductArtwork'
 import { useCurrency } from '../composables/useCurrency'
 import type { Product } from '../types/product'
 const route=useRoute(),router=useRouter(),products=useProductStore(),cart=useCartStore(),wishlist=useWishlistStore()
-const {formatMoney}=useCurrency()
+const {formatMoney}=useCurrency(),feedback=useFeedbackStore()
 const product=computed(()=>products.findById(String(route.params.slug||'p1'))||products.items[0])
 const artwork=computed(()=>makeProductArtwork(product.value.artType))
 const related=computed(()=>products.items.filter(item=>item.id!==product.value.id).slice(0,4))
 function navigate(view:'home'|'catalog'|'deals'|'cart'){router.push({name:view})}
-function add(item:Product){cart.add(item.id)}
+function add(item:Product){cart.add(item.id);feedback.show('Đã thêm '+item.name+' vào giỏ hàng')}
 function open(item:Product){router.push({name:'product-detail',params:{slug:item.id}})}
-function favorite(item:Product){wishlist.toggle(item.id)}
+function favorite(item:Product){wishlist.toggle(item.id);feedback.show(wishlist.has(item.id)?'Đã thêm vào yêu thích':'Đã bỏ khỏi yêu thích')}
 </script>
 <template>
 <StorefrontLayout>
