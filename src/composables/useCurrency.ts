@@ -1,0 +1,9 @@
+export function useCurrency() {
+  const formatMoney = (value: number) => new Intl.NumberFormat('vi-VN', {
+    style: 'currency',
+    currency: 'VND',
+    maximumFractionDigits: 0,
+  }).format(value)
+
+  return { formatMoney }
+}
