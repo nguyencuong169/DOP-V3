@@ -1,0 +1,12 @@
+<script setup lang="ts">
+import { useRouter } from 'vue-router'
+import SiteHeader from '../components/layout/SiteHeader.vue'
+import SiteFooter from '../components/layout/SiteFooter.vue'
+import { useCartStore } from '../stores/cart'
+import { useProductStore } from '../stores/product'
+import { useCurrency } from '../composables/useCurrency'
+const router=useRouter(),cart=useCartStore(),products=useProductStore(),{formatMoney}=useCurrency()
+function navigate(view:'home'|'catalog'|'deals'|'cart'){router.push({name:view})}
+</script>
+<template><SiteHeader @navigate="navigate"/><main class="container cart-page"><h1 class="section-heading">Giỏ hàng của bạn</h1><div v-if="cart.lines.length" class="cart-list"><article v-for="line in cart.lines" :key="line.productId" class="cart-line"><div><strong>{{products.findById(line.productId)?.name}}</strong><p>{{formatMoney((products.findById(line.productId)?.price||0)*line.quantity)}}</p></div><div class="qty-controls"><button @click="cart.setQuantity(line.productId,line.quantity-1)">−</button><span>{{line.quantity}}</span><button @click="cart.setQuantity(line.productId,line.quantity+1)">+</button><button class="remove" @click="cart.remove(line.productId)">Xóa</button></div></article><div class="cart-total"><strong>Tạm tính</strong><strong>{{formatMoney(cart.subtotal)}}</strong></div><button class="btn-pill-primary" @click="router.push({name:'catalog'})">Tiếp tục mua sắm</button></div><div v-else class="empty-cart"><p>Giỏ hàng của bạn đang trống.</p><button class="btn-pill-primary" @click="router.push({name:'catalog'})">Khám phá sản phẩm</button></div></main><SiteFooter/></template>
+<style scoped>.cart-page{min-height:60vh;padding-top:42px}.cart-list{margin-top:24px;padding:22px;background:#fff;border:1px solid var(--border-hairline);border-radius:18px}.cart-line{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--border-hairline)}.cart-line p{margin:6px 0 0;color:var(--primary);font-weight:700}.qty-controls{display:flex;align-items:center;gap:12px}.qty-controls button{border:1px solid var(--border-hairline);border-radius:8px;padding:6px 10px;background:#fff}.qty-controls .remove{color:var(--primary)}.cart-total{display:flex;justify-content:space-between;padding:22px 0}.empty-cart{padding:50px 0;text-align:center}@media(max-width:600px){.cart-line{align-items:flex-start;flex-direction:column}.qty-controls{width:100%}}</style>
