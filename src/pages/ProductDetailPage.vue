@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import SiteHeader from '../components/layout/SiteHeader.vue'
-import SiteFooter from '../components/layout/SiteFooter.vue'
+import StorefrontLayout from '../components/layout/StorefrontLayout.vue'
 import ProductCard from '../components/product/ProductCard.vue'
 import { useProductStore } from '../stores/product'
 import { useCartStore } from '../stores/cart'
@@ -21,7 +20,8 @@ function open(item:Product){router.push({name:'product-detail',params:{slug:item
 function favorite(item:Product){wishlist.toggle(item.id)}
 </script>
 <template>
-<div class="product-detail-page"><SiteHeader @navigate="navigate" />
+<StorefrontLayout>
+<div class="product-detail-page">
 <main class="container pdp-container"><button class="back-link" type="button" @click="router.back()">← Quay lại</button>
 <section class="pdp-main"><div class="pdp-image-panel"><img :src="artwork" :alt="product.name"></div><div class="pdp-info">
 <span class="pdp-badge">{{product.badge||'Sản phẩm DOP Mart'}}</span><p class="pdp-brand">{{product.brand}}</p><h1>{{product.name}}</h1><p class="pdp-description">{{product.desc}}</p>
@@ -30,7 +30,8 @@ function favorite(item:Product){wishlist.toggle(item.id)}
 </div></section>
 <section class="pdp-specs"><h2>Thông tin sản phẩm</h2><dl><div><dt>Thương hiệu</dt><dd>{{product.brand}}</dd></div><div><dt>Hạn sử dụng</dt><dd>{{product.shelfLife}}</dd></div><div><dt>Năng lượng</dt><dd>{{product.calories}}</dd></div><div><dt>Đường</dt><dd>{{product.sugar}}</dd></div><div><dt>Natri</dt><dd>{{product.sodium}}</dd></div><div><dt>Protein</dt><dd>{{product.protein}}</dd></div></dl></section>
 <section class="section-block"><div class="section-head"><h2 class="section-heading">Có thể bạn cũng thích</h2></div><div class="product-grid"><ProductCard v-for="item in related" :key="item.id" :product="item" :favorite="wishlist.has(item.id)" @open="open" @add="add" @favorite="favorite" /></div></section>
-</main><SiteFooter /></div>
+</main></div>
+</StorefrontLayout>
 </template>
 <style scoped>
 .pdp-container{padding-top:28px}.back-link{border:0;background:none;color:var(--text-muted);padding:8px 0 20px}
